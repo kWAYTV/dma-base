@@ -3,6 +3,8 @@
 ## Introduction
 This is a simple base to start building your Direct Memory Access (DMA) software.
 
+[![RepoStars](https://repostars.dev/api/embed?repo=kWAYTV%2Fdma-base&theme=dark)](https://repostars.dev/?repos=kWAYTV%2Fdma-base&theme=dark)
+
 ## Usage
 1. Clone the repository.
 2. Open the project in Visual Studio.
