@@ -1,0 +1,16 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "dma-base", "dma-base.vcxproj", "{6B2E9C14-8A71-4F0E-9C33-2D5A7E1B90C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B2E9C14-8A71-4F0E-9C33-2D5A7E1B90C4}.Debug|x64.ActiveCfg = Debug|x64
+		{6B2E9C14-8A71-4F0E-9C33-2D5A7E1B90C4}.Debug|x64.Build.0 = Debug|x64
+		{6B2E9C14-8A71-4F0E-9C33-2D5A7E1B90C4}.Release|x64.ActiveCfg = Release|x64
+		{6B2E9C14-8A71-4F0E-9C33-2D5A7E1B90C4}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal
