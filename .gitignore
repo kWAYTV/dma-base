@@ -1,41 +1,12 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
-*.o
+third_party/
+build/
+_fetch/
+.vs/
+*.user
 *.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
 *.exe
-*.out
-*.app
-
-# Folders
-Out/*
-lib/*
-/DMALibrary/x64
-/.vs
-
-# User-specific config files	
-/.json
+*.dll
+*.pdb
+*.ilk
+*.idb
+*.lib
