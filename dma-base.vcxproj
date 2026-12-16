@@ -69,10 +69,20 @@ copy /y "$(ProjectDir)third_party\mem\info.db" "$(OutDir)"</Command>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\device.cpp" />
-    <ClCompile Include="src\settings.cpp" />
-    <ClCompile Include="src\overlay.cpp" />
-    <ClCompile Include="src\user.cpp" />
+    <ClCompile Include="src\app\impl\app.start.cpp" />
+    <ClCompile Include="src\platform\mem\impl\mem.device.cpp" />
+    <ClCompile Include="src\platform\mem\impl\mem.batch.cpp" />
+    <ClCompile Include="src\platform\mem\impl\mem.keys.cpp" />
+    <ClCompile Include="src\config\impl\config.load.cpp" />
+    <ClCompile Include="src\config\impl\config.save.cpp" />
+    <ClCompile Include="src\overlay\window\impl\window.create.cpp" />
+    <ClCompile Include="src\overlay\window\impl\window.device.cpp" />
+    <ClCompile Include="src\overlay\window\impl\window.loop.cpp" />
+    <ClCompile Include="src\overlay\menu\impl\menu.draw.cpp" />
+    <ClCompile Include="src\overlay\menu\impl\menu.keys.cpp" />
+    <ClCompile Include="src\overlay\menu\impl\menu.status.cpp" />
+    <ClCompile Include="src\overlay\menu\impl\menu.target.cpp" />
+    <ClCompile Include="src\features\markers\impl\markers.cpp" />
     <ClCompile Include="third_party\imgui\imgui.cpp" />
     <ClCompile Include="third_party\imgui\imgui_draw.cpp" />
     <ClCompile Include="third_party\imgui\imgui_tables.cpp" />
@@ -81,10 +91,13 @@ copy /y "$(ProjectDir)third_party\mem\info.db" "$(OutDir)"</Command>
     <ClCompile Include="third_party\imgui\backends\imgui_impl_win32.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\device.h" />
-    <ClInclude Include="src\settings.h" />
-    <ClInclude Include="src\overlay.h" />
-    <ClInclude Include="src\user.h" />
+    <ClInclude Include="src\game\identity.h" />
+    <ClInclude Include="src\app\app.h" />
+    <ClInclude Include="src\platform\mem\mem.h" />
+    <ClInclude Include="src\config\config.h" />
+    <ClInclude Include="src\overlay\window\window.h" />
+    <ClInclude Include="src\overlay\menu\menu.h" />
+    <ClInclude Include="src\features\markers\markers.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

@@ -2,14 +2,14 @@
 
 struct ImDrawList;
 
-namespace user {
+namespace markers {
 
-struct View {
+struct view {
     bool attached = false;
     unsigned pid = 0;
     unsigned long long module_base = 0;
 };
 
-void frame(ImDrawList* draw, const View& view);
+void frame(ImDrawList* draw, const view& view);
 
 }
