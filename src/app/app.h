@@ -1,6 +1,6 @@
 #pragma once
 
-namespace overlay {
+namespace app {
 
 int run();
 
