@@ -1,7 +1,8 @@
 #pragma once
 
-namespace window {
+namespace window
+{
 
-int run();
+	int run();
 
 }

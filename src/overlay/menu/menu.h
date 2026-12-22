@@ -1,13 +1,15 @@
 #pragma once
 
-namespace menu {
+namespace menu
+{
 
-struct chord {
-    bool toggle = false;
-    bool quit = false;
-};
+	struct chord
+	{
+		bool toggle = false;
+		bool quit = false;
+	};
 
-chord poll();
-bool draw();
+	chord poll();
+	bool draw();
 
 }

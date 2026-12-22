@@ -1,7 +1,8 @@
 #pragma once
 
-namespace app {
+namespace app
+{
 
-int run();
+	int run();
 
 }

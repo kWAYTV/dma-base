@@ -1,8 +1,9 @@
 #pragma once
 
-namespace menu::detail {
+namespace menu::detail
+{
 
-void draw_status();
-void draw_target();
+	void draw_status();
+	void draw_target();
 
 }

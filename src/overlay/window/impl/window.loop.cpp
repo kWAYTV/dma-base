@@ -10,66 +10,67 @@
 #include "imgui_impl_dx11.h"
 #include "imgui_impl_win32.h"
 
-namespace window {
-
-int run()
+namespace window
 {
-    if (!detail::create_window() || !detail::create_device())
-        return 1;
 
-    IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
-    ImGui_ImplWin32_Init(detail::hwnd);
-    ImGui_ImplDX11_Init(detail::device, detail::context);
+	int run()
+	{
+		if (!detail::create_window() || !detail::create_device())
+			return 1;
 
-    while (!detail::quit) {
-        MSG msg;
-        while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
-            TranslateMessage(&msg);
-            DispatchMessageW(&msg);
-            if (msg.message == WM_QUIT)
-                detail::quit = true;
-        }
-        if (detail::quit)
-            break;
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGui_ImplWin32_Init(detail::hwnd);
+		ImGui_ImplDX11_Init(detail::device, detail::context);
 
-        mem::refresh_keys();
-        const menu::chord keys = menu::poll();
-        if (keys.toggle)
-            detail::menu_open = !detail::menu_open;
-        if (keys.quit)
-            detail::quit = true;
+		while (!detail::quit) {
+			MSG msg;
+			while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
+				TranslateMessage(&msg);
+				DispatchMessageW(&msg);
+				if (msg.message == WM_QUIT)
+					detail::quit = true;
+			}
+			if (detail::quit)
+				break;
 
-        detail::click_through(!detail::menu_open);
+			mem::refresh_keys();
+			const menu::chord keys = menu::poll();
+			if (keys.toggle)
+				detail::menu_open = !detail::menu_open;
+			if (keys.quit)
+				detail::quit = true;
 
-        ImGui_ImplDX11_NewFrame();
-        ImGui_ImplWin32_NewFrame();
-        ImGui::NewFrame();
+			detail::click_through(!detail::menu_open);
 
-        if (detail::menu_open && menu::draw())
-            detail::quit = true;
+			ImGui_ImplDX11_NewFrame();
+			ImGui_ImplWin32_NewFrame();
+			ImGui::NewFrame();
 
-        const config::data& cfg = config::get();
-        markers::view view;
-        view.attached = mem::process_id() != 0;
-        view.pid = mem::process_id();
-        view.module_base = mem::module_base(cfg.module);
-        markers::frame(ImGui::GetBackgroundDrawList(), view);
+			if (detail::menu_open && menu::draw())
+				detail::quit = true;
 
-        ImGui::Render();
-        const float clear[4] = {0.f, 0.f, 0.f, 0.f};
-        detail::context->OMSetRenderTargets(1, &detail::target, nullptr);
-        detail::context->ClearRenderTargetView(detail::target, clear);
-        ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
-        detail::swap->Present(1, 0);
-    }
+			const config::data& cfg = config::get();
+			markers::view view;
+			view.attached = mem::process_id() != 0;
+			view.pid = mem::process_id();
+			view.module_base = mem::module_base(cfg.module);
+			markers::frame(ImGui::GetBackgroundDrawList(), view);
 
-    ImGui_ImplDX11_Shutdown();
-    ImGui_ImplWin32_Shutdown();
-    ImGui::DestroyContext();
-    detail::destroy_device();
-    detail::destroy_window();
-    return 0;
-}
+			ImGui::Render();
+			const float clear[4] = { 0.f, 0.f, 0.f, 0.f };
+			detail::context->OMSetRenderTargets(1, &detail::target, nullptr);
+			detail::context->ClearRenderTargetView(detail::target, clear);
+			ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+			detail::swap->Present(1, 0);
+		}
+
+		ImGui_ImplDX11_Shutdown();
+		ImGui_ImplWin32_Shutdown();
+		ImGui::DestroyContext();
+		detail::destroy_device();
+		detail::destroy_window();
+		return 0;
+	}
 
 } // namespace window
