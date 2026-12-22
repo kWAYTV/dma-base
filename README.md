@@ -21,6 +21,15 @@ scripts\build.ps1
 
 `scripts\build.ps1 -Configuration Debug` builds the debug configuration.
 
+## Format
+
+```
+scripts\format.ps1
+scripts\format.ps1 -Check
+```
+
+`format.ps1` runs clang-format with the repo `.clang-format` over `src\`. `-Check` changes nothing and fails on any file that is off. It uses `clang-format` from PATH, or the one that ships with the VS C++ Clang tools. `.editorconfig` sets tabs and CRLF, and VS Code formats on save.
+
 ## Run
 
 `base.cfg` is written beside the exe on first launch.
